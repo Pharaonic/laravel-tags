@@ -8,13 +8,17 @@ namespace Pharaonic\Laravel\Tags\Support;
  * Primary keys for tags with the uuid or ulid key type. Laravel's HasUuids
  * and Str::ulid() start at 9.x, so the package makes its own: a version 7
  * UUID and a ULID, both from the millisecond time and random bits, so keys
- * sort by creation time.
+ * sort by creation time. Within one process the time never repeats: a key
+ * made in the same millisecond as the previous one takes the next millisecond,
+ * so keys made one after another always sort in that order.
  *
  * @internal
  */
 final class KeyGenerator
 {
     private const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+
+    private static int $lastTime = 0;
 
     /**
      * A version 7 UUID (RFC 9562): 48 bits of Unix time in milliseconds, then
@@ -23,7 +27,7 @@ final class KeyGenerator
      */
     public static function uuid(): string
     {
-        $time = str_pad(dechex((int) floor(microtime(true) * 1000)), 12, '0', STR_PAD_LEFT);
+        $time = str_pad(dechex(self::time()), 12, '0', STR_PAD_LEFT);
         $random = random_bytes(10);
 
         $version = 0x7000 | (((ord($random[0]) << 8) | ord($random[1])) & 0x0FFF);
@@ -41,7 +45,7 @@ final class KeyGenerator
 
     public static function ulid(): string
     {
-        $time = (int) floor(microtime(true) * 1000);
+        $time = self::time();
         $ulid = '';
 
         // 48 bits of time: 10 characters of 5 bits, most significant first.
@@ -62,5 +66,15 @@ final class KeyGenerator
         }
 
         return $ulid;
+    }
+
+    /**
+     * The Unix time in milliseconds, always above the time of the previous key.
+     */
+    private static function time(): int
+    {
+        self::$lastTime = max((int) floor(microtime(true) * 1000), self::$lastTime + 1);
+
+        return self::$lastTime;
     }
 }

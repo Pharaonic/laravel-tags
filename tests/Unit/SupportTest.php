@@ -35,6 +35,25 @@ class SupportTest extends TestCase
         $this->assertLessThan(0, strcmp($first, $second));
     }
 
+    public function test_keys_made_in_the_same_millisecond_still_sort_in_order(): void
+    {
+        $uuids = [];
+        $ulids = [];
+
+        for ($i = 0; $i < 200; $i++) {
+            $uuids[] = KeyGenerator::uuid();
+            $ulids[] = KeyGenerator::ulid();
+        }
+
+        $sorted = $uuids;
+        sort($sorted, SORT_STRING);
+        $this->assertSame($uuids, $sorted);
+
+        $sorted = $ulids;
+        sort($sorted, SORT_STRING);
+        $this->assertSame($ulids, $sorted);
+    }
+
     public function test_the_normalizer_keeps_a_readable_display_form(): void
     {
         $normalizer = new TagNameNormalizer;
