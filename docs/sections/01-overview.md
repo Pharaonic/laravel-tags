@@ -10,7 +10,7 @@
 Tags for any Eloquent model. Add the `HasTags` trait, then attach, detach and sync tags by name, by `Tag` model or by key. Names are normalized, so spelling and case never create a duplicate; types, aliases and translations decide which tag a name means; and the database keeps each name to one tag even when requests race.
 
 :::success AI Ready
-Laravel Tags ships Laravel Boost resources: a guideline loaded in every session, which Boost 1 installs on Laravel 10, and a `tags-development` skill for Boost 2. Run `php artisan boost:install` and Claude Code, Cursor, Codex, Copilot or Gemini CLI write correct tagging code. See [AI Ready](#ai-ready).
+Laravel Tags ships Laravel Boost resources: a guideline loaded in every session and a `tags-development` skill loaded when your agent works on tags. Run `php artisan boost:install` and Claude Code, Cursor, Codex, Copilot or Gemini CLI write correct tagging code. See [AI Ready](#ai-ready).
 :::
 
 :::features

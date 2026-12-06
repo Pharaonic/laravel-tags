@@ -1,6 +1,6 @@
 ## Laravel Tags (pharaonic/laravel-tags)
 
-Polymorphic tags for Eloquent models: typed and untyped tags, normalized names, aliases, merging, search and bulk operations, with each name and type kept to one tag by a database index. The `tags-development` skill holds the full API, events and testing; it is a Boost 2 addition, and Boost 1, the release for Laravel 10, installs this guideline only.
+Polymorphic tags for Eloquent models: typed and untyped tags, normalized names, aliases, merging, search and bulk operations, with each name and type kept to one tag by a database index. Use the `tags-development` skill for the full API, events and testing; Boost 2 installs it, Boost 1 installs this guideline only.
 
 ### Conventions
 
