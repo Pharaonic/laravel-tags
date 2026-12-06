@@ -14,7 +14,5 @@ use Pharaonic\Laravel\Tags\Models\TagName;
  */
 final class TagAliasAdded
 {
-    public function __construct(public Tag $tag, public TagName $alias)
-    {
-    }
+    public function __construct(public Tag $tag, public TagName $alias) {}
 }

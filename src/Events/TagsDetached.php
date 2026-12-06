@@ -19,7 +19,5 @@ final class TagsDetached
     /**
      * @param  Collection<int, Tag>  $tags
      */
-    public function __construct(public Model $model, public Collection $tags)
-    {
-    }
+    public function __construct(public Model $model, public Collection $tags) {}
 }

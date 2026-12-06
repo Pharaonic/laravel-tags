@@ -26,6 +26,5 @@ final class TagsSynced
         public Collection $attached,
         public Collection $detached,
         public Collection $updated
-    ) {
-    }
+    ) {}
 }

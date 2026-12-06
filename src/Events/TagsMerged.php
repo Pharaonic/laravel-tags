@@ -19,6 +19,5 @@ final class TagsMerged
         public Tag $target,
         public int $movedTaggings,
         public bool $keptNameAsAlias
-    ) {
-    }
+    ) {}
 }

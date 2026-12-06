@@ -13,7 +13,5 @@ use Pharaonic\Laravel\Tags\Models\Tag;
  */
 final class TagRenamed
 {
-    public function __construct(public Tag $tag, public string $previousName)
-    {
-    }
+    public function __construct(public Tag $tag, public string $previousName) {}
 }

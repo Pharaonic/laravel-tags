@@ -13,7 +13,5 @@ use Pharaonic\Laravel\Tags\Models\TagName;
  */
 final class TagAliasRemoved
 {
-    public function __construct(public Tag $tag, public TagName $alias)
-    {
-    }
+    public function __construct(public Tag $tag, public TagName $alias) {}
 }
