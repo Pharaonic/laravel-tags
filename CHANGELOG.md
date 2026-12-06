@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## 11.0.0 - Unreleased
+## 11.0.0 - 2026-12-06
 
 First release of the Laravel 11 line, built from 10.0.0.
 
@@ -12,7 +12,7 @@ First release of the Laravel 11 line, built from 10.0.0.
 - The same API and behavior as 10.0.0.
 - Laravel Boost 2 (Laravel 11.45.3 and later) installs the guideline and the `tags-development` skill.
 
-## 10.0.0 - Unreleased
+## 10.0.0 - 2026-12-06
 
 First release of the Laravel 10 line, built from 9.0.0.
 
@@ -25,7 +25,7 @@ First release of the Laravel 10 line, built from 9.0.0.
 
 - Laravel Boost resources: a `resources/boost/guidelines/core.blade.php` guideline, installed by `php artisan boost:install` with Boost 1 on Laravel 10.49 and later, and a `tags-development` skill, a Boost 2 addition that Laravel 10 does not install. The docs have an AI Ready section.
 
-## 9.0.0 - Unreleased
+## 9.0.0 - 2026-12-06
 
 First release of the Laravel 9 line, built from 8.0.0.
 
@@ -34,7 +34,7 @@ First release of the Laravel 9 line, built from 8.0.0.
 - Laravel 9.0+ on PHP 8.0, 8.1 and 8.2.
 - The same API and behavior as 8.0.0.
 
-## 8.0.0 - Unreleased
+## 8.0.0 - 2026-12-06
 
 First release of the Laravel 8 line, built from 7.0.0.
 
@@ -43,7 +43,7 @@ First release of the Laravel 8 line, built from 7.0.0.
 - Laravel 8.75+ on PHP 8.0 and 8.1.
 - The same API and behavior as 7.0.0.
 
-## 7.0.0 - Unreleased
+## 7.0.0 - 2026-12-06
 
 First release of the Laravel 7 line, built from 6.0.0.
 
@@ -52,7 +52,7 @@ First release of the Laravel 7 line, built from 6.0.0.
 - Laravel 7.30+ on PHP 8.0.
 - The same API and behavior as 6.0.0.
 
-## 6.0.0 - Unreleased
+## 6.0.0 - 2026-12-06
 
 ### Added
 
