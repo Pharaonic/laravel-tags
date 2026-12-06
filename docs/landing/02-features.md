@@ -20,4 +20,7 @@ items:
   - icon: database
     title: Safe Under Load
     text: Unique indexes, row locks and retried transactions keep tags correct when requests race.
+  - icon: bot
+    title: AI Ready
+    text: "Ships a Laravel Boost guideline, installed by `php artisan boost:install`, so Claude Code, Cursor, Codex or Copilot know the package; the `tags-development` skill is a Boost 2 addition."
 ---

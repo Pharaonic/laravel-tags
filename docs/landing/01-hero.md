@@ -9,6 +9,8 @@ badges:
     color: purple
   - label: "{package.downloadsShort}+ downloads"
     color: blue
+  - label: AI Ready · Laravel Boost
+    color: violet
 eyebrow: "{package.name}"
 title: One tag per name,
 highlight: whatever the spelling
@@ -27,4 +29,4 @@ labels:
   copied: Copied!
 ---
 
-{package.name} tags any Eloquent model with typed tags whose names are normalized, aliased and translated, so "Laravel", " LARAVEL " and an alias like "L5" all land on the same tag. The database keeps each name to one tag, even when requests race.
+{package.name} tags any Eloquent model with typed tags whose names are normalized, aliased and translated, so "Laravel", " LARAVEL " and an alias like "L5" all land on the same tag. The database keeps each name to one tag, even when requests race. It is AI ready: `php artisan boost:install` teaches your coding agent the whole package through Laravel Boost.

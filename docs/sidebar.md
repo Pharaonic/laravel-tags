@@ -16,6 +16,7 @@
   - [Commands](#commands)
   - [Key Types and Morph Maps](#key-types-and-morph-maps)
   - [Integrity and Concurrency](#integrity-and-concurrency)
+  - [AI Ready](#ai-ready)
 - API Reference
   - [Reference](#api-reference)
 - Examples

@@ -54,6 +54,7 @@ Configuration keys (`pharaonic.tags.*`), publish tags, and registered Blade, Art
 - `phpstan.neon.dist` also analyses `tests/Fixtures`: PHPStan analyses a trait only through a class that uses it.
 - `ConcurrencyTest` runs separate PHP processes against a shared database: a SQLite file by default, MySQL, MariaDB or PostgreSQL through the `TAGS_DB*` environment variables (the `databases` job of `.github/workflows/build.yml`). The worker exits 1 on any unexpected exception.
 - From `7.x` the tests are Pest files. A test that changes the configuration before the database is migrated adds a trait from `tests/Concerns` with `uses()`; the tests that run inside RefreshDatabase's transaction are in `tests/RefreshDatabase`, under `tests/RefreshDatabaseTestCase.php`.
+- From `10.x` on, the package ships Laravel Boost resources: `resources/boost/guidelines/core.blade.php` and `resources/boost/skills/tags-development/SKILL.md`, checked by `tests/Unit/BoostResourcesTest.php`, which also renders the guideline through Blade. Boost compiles the guideline with Blade, so every code snippet sits inside `@verbatim`. They describe only public API, stay the same on every line from `10.x` except the guideline's note on which Boost installs the skill, and change with the API. The lines below `10.x` have none, because Boost needs Laravel 10.
 
 ## Branch notes
 
