@@ -4,8 +4,8 @@ Install the package with Composer and run the migrations.
 
 ### Requirements
 
-- PHP 8.0
-- Laravel 7.x
+- PHP 8.0 or 8.1
+- Laravel 8.x
 - `pharaonic/laravel-sluggable` (installed with the package) for tag slugs
 - Optional: `pharaonic/laravel-translatable` to translate tag names
 
