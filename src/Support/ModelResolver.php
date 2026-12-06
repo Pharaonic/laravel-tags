@@ -61,6 +61,8 @@ final class ModelResolver
 
     /**
      * A query on the tag model without its global scopes.
+     *
+     * @return Builder<Tag>
      */
     public static function tagQuery(): Builder
     {

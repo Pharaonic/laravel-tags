@@ -20,6 +20,10 @@ final class TypedResults
 {
     /**
      * The model of an Eloquent query.
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function model(Builder $query): Model
     {
@@ -56,6 +60,7 @@ final class TypedResults
     /**
      * The tags a query returns, by key string.
      *
+     * @param  Builder<Tag>  $query
      * @return array<string, Tag>
      */
     public static function tagsByKey(Builder $query): array
@@ -84,6 +89,7 @@ final class TypedResults
      *
      * @template T of Model
      *
+     * @param  Builder<T>  $query
      * @param  class-string<T>  $class
      * @return list<T>
      */

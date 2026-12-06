@@ -62,6 +62,8 @@ class TagName extends Model
 
     /**
      * The tag this name belongs to.
+     *
+     * @return BelongsTo<Tag, $this>
      */
     public function tag(): BelongsTo
     {

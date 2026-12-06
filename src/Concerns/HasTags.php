@@ -61,6 +61,8 @@ trait HasTags
     /**
      * The model's tags, in the model's order (position, then when attached),
      * with the tagging's position and metadata on `pivot`.
+     *
+     * @return TagsMorphToMany<Tag, $this>
      */
     public function tags(): TagsMorphToMany
     {
@@ -270,6 +272,8 @@ trait HasTags
      * Models of this class that share tags (of the type) with this one, the
      * most shared first, with a `shared_tags_count` column and, with
      * $similarity, a `similarity` column (the Jaccard index) ordered first.
+     *
+     * @return Builder<$this>
      */
     public function relatedModels(?string $type = Tag::ANY_TYPE, bool $similarity = false): Builder
     {
@@ -278,6 +282,8 @@ trait HasTags
 
     /**
      * Models with at least one of the tags.
+     *
+     * @param  Builder<static>  $query
      */
     public function scopeWithAnyTags(Builder $query, mixed $tags, ?string $type = Tag::ANY_TYPE): void
     {
@@ -286,6 +292,8 @@ trait HasTags
 
     /**
      * Models with every one of the tags.
+     *
+     * @param  Builder<static>  $query
      */
     public function scopeWithAllTags(Builder $query, mixed $tags, ?string $type = Tag::ANY_TYPE): void
     {
@@ -294,6 +302,8 @@ trait HasTags
 
     /**
      * Models with none of the tags.
+     *
+     * @param  Builder<static>  $query
      */
     public function scopeWithoutTags(Builder $query, mixed $tags, ?string $type = Tag::ANY_TYPE): void
     {
@@ -302,6 +312,8 @@ trait HasTags
 
     /**
      * Models without any tag (of the type).
+     *
+     * @param  Builder<static>  $query
      */
     public function scopeWithoutAnyTags(Builder $query, ?string $type = Tag::ANY_TYPE): void
     {
@@ -310,6 +322,8 @@ trait HasTags
 
     /**
      * Add a `tags_count` column with how many tags (of the type) each model has.
+     *
+     * @param  Builder<static>  $query
      */
     public function scopeWithTagsCount(Builder $query, ?string $type = Tag::ANY_TYPE): void
     {

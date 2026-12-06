@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Pharaonic\Laravel\Tags\Models;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphPivot;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -61,6 +62,8 @@ class Taggable extends MorphPivot
 
     /**
      * The tag.
+     *
+     * @return BelongsTo<Tag, $this>
      */
     public function tag(): BelongsTo
     {
@@ -69,6 +72,8 @@ class Taggable extends MorphPivot
 
     /**
      * The tagged model.
+     *
+     * @return MorphTo<Model, $this>
      */
     public function taggable(): MorphTo
     {

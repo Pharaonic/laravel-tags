@@ -26,7 +26,7 @@ final class TagDiscovery
      * contains the term, and order it: exact names first, then names that
      * start with the term, then by name and key.
      *
-     * @param  Builder  $query  a query on the tag model
+     * @param  Builder<Tag>  $query  a query on the tag model
      */
     public static function search(Builder $query, string $term, ?string $type, ?string $locale): void
     {
@@ -122,6 +122,7 @@ final class TagDiscovery
      * `cooccurrences` column.
      *
      * @param  class-string<Model>|null  $modelClass
+     * @return Builder<Tag>
      */
     public static function relatedTags(Tag $tag, ?string $modelClass): Builder
     {
@@ -160,6 +161,11 @@ final class TagDiscovery
      * first, with a `shared_tags_count` column; with $similarity also a
      * `similarity` column, the Jaccard index of the two tag sets (shared tags
      * divided by the tags either model has), and ordered by it first.
+     *
+     * @template TModel of Model
+     *
+     * @param  TModel  $model
+     * @return Builder<TModel>
      */
     public static function relatedModels(Model $model, ?string $type, bool $similarity): Builder
     {
@@ -249,6 +255,8 @@ final class TagDiscovery
     /**
      * Order exact names first, then (with $prefixes) names that start with
      * the term, then the rest.
+     *
+     * @param  Builder<Tag>  $query
      */
     private static function orderByRelevance(Builder $query, Model $tag, string $normalized, ?string $locale, bool $prefixes = true): void
     {

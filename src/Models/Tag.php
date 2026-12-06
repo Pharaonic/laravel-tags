@@ -266,6 +266,8 @@ class Tag extends Model
     /**
      * Every name the tag answers to: its name, the translations of its name,
      * and its aliases.
+     *
+     * @return HasMany<TagName, $this>
      */
     public function names(): HasMany
     {
@@ -274,6 +276,8 @@ class Tag extends Model
 
     /**
      * The aliases of the tag, by normalized name: the same order on every database.
+     *
+     * @return HasMany<TagName, $this>
      */
     public function aliases(): HasMany
     {
@@ -286,6 +290,8 @@ class Tag extends Model
 
     /**
      * The taggables rows of the tag: one per tagged model.
+     *
+     * @return HasMany<Taggable, $this>
      */
     public function taggables(): HasMany
     {
@@ -296,6 +302,7 @@ class Tag extends Model
      * The models of one class that have the tag.
      *
      * @param  string  $class  a model class
+     * @return TagsMorphToMany<Model, $this>
      */
     public function models(string $class): TagsMorphToMany
     {
@@ -405,6 +412,7 @@ class Tag extends Model
      * with a `cooccurrences` column. Optionally only through models of one class.
      *
      * @param  class-string<Model>|null  $modelClass
+     * @return Builder<Tag>
      */
     public function related(?string $modelClass = null): Builder
     {
@@ -413,6 +421,8 @@ class Tag extends Model
 
     /**
      * Only tags of the type: null for untyped tags.
+     *
+     * @param  Builder<Tag>  $query
      */
     public function scopeOfType(Builder $query, ?string $type): void
     {
@@ -423,6 +433,8 @@ class Tag extends Model
 
     /**
      * In the global order: position, then name, then key.
+     *
+     * @param  Builder<Tag>  $query
      */
     public function scopeOrdered(Builder $query): void
     {
@@ -434,6 +446,8 @@ class Tag extends Model
     /**
      * Tags with a name, translation, alias or slug that contains the term,
      * exact matches first, then names that start with it, then by name.
+     *
+     * @param  Builder<Tag>  $query
      */
     public function scopeSearch(Builder $query, string $term, ?string $type = self::ANY_TYPE, ?string $locale = null): void
     {
@@ -442,6 +456,8 @@ class Tag extends Model
 
     /**
      * Tags in use, the most used first, with a `taggables_count` column.
+     *
+     * @param  Builder<Tag>  $query
      */
     public function scopePopular(Builder $query): void
     {
@@ -453,6 +469,8 @@ class Tag extends Model
 
     /**
      * Tags no model has.
+     *
+     * @param  Builder<Tag>  $query
      */
     public function scopeUnused(Builder $query): void
     {

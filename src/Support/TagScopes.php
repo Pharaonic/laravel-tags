@@ -24,6 +24,10 @@ final class TagScopes
     /**
      * Models with at least one of the tags. An empty list, or tags that do
      * not exist, match no model.
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function withAny(Builder $query, mixed $tags, ?string $type): void
     {
@@ -44,6 +48,10 @@ final class TagScopes
      * Models with every one of the tags (for a name of every type, a tag of
      * that name of any type). An empty list matches every model; a tag that
      * does not exist matches none.
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function withAll(Builder $query, mixed $tags, ?string $type): void
     {
@@ -63,6 +71,10 @@ final class TagScopes
     /**
      * Models with none of the tags. An empty list, or tags that do not exist,
      * exclude no model.
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function without(Builder $query, mixed $tags, ?string $type): void
     {
@@ -79,6 +91,10 @@ final class TagScopes
 
     /**
      * Models without any tag (of the type).
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function withoutAny(Builder $query, ?string $type): void
     {
@@ -98,6 +114,10 @@ final class TagScopes
 
     /**
      * Add a `tags_count` column: how many tags (of the type) each model has.
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function withCount(Builder $query, ?string $type): void
     {
