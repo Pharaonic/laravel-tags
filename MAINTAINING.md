@@ -53,6 +53,7 @@ Configuration keys (`pharaonic.tags.*`), publish tags, and registered Blade, Art
 - Events follow `Support\Transactions`, as in `laravel-likes`: after the outermost commit on the tags connection, dropped on rollback, and decided when the change is made (`Support\EventSwitch`).
 - `phpstan.neon.dist` also analyses `tests/Fixtures`: PHPStan analyses a trait only through a class that uses it.
 - `ConcurrencyTest` runs separate PHP processes against a shared database: a SQLite file by default, MySQL, MariaDB or PostgreSQL through the `TAGS_DB*` environment variables (the `databases` job of `.github/workflows/build.yml`). The worker exits 1 on any unexpected exception.
+- From `7.x` the tests are Pest files. A test that changes the configuration before the database is migrated adds a trait from `tests/Concerns` with `uses()`; the tests that run inside RefreshDatabase's transaction are in `tests/RefreshDatabase`, under `tests/RefreshDatabaseTestCase.php`.
 
 ## Branch notes
 
