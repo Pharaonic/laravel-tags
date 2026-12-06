@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+## 6.0.0 - Unreleased
+
+### Added
+
+- First release of `pharaonic/laravel-tags`, the successor of `pharaonic/laravel-taggable`, for Laravel 6 on PHP 8.0.
+- `HasTags` for any Eloquent model: attach, detach, sync and clear tags given as names, `Tag` models or integer keys; `hasTag()`, `hasAnyTags()`, `hasAllTags()`; the `withAnyTags`, `withAllTags`, `withoutTags`, `withoutAnyTags` and `withTagsCount` scopes.
+- Typed and untyped tags, Unicode-aware name normalization, one tag per name and type enforced by a unique index, slugs from Laravel Sluggable, and translated names through Laravel Translatable.
+- Aliases, renames that can keep the old name as an alias, and merging tags.
+- `auto_create` policy: refuse unknown names instead of creating tags, globally or per model.
+- Tagging metadata and per-model tag order; the global tag order.
+- Search, suggestions, popular and unused tags, related tags, and related models with an optional similarity score.
+- Bulk create, attach, detach and sync.
+- Events dispatched after the transaction commits: `TagCreated`, `TagRenamed`, `TagDeleted`, `TagsMerged`, `TagAliasAdded`, `TagAliasRemoved`, `TagsAttached`, `TagsDetached` and `TagsSynced`.
+- `tags:prune`, a dry run unless `--apply` is given.
+- English and Arabic messages.
