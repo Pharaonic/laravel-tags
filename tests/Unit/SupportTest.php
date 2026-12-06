@@ -26,6 +26,24 @@ test('ulid keys are crockford base32 and sort by time', function () {
     $this->assertLessThan(0, strcmp($first, $second));
 });
 
+test('keys made in the same millisecond still sort in order', function () {
+    $uuids = [];
+    $ulids = [];
+
+    for ($i = 0; $i < 200; $i++) {
+        $uuids[] = KeyGenerator::uuid();
+        $ulids[] = KeyGenerator::ulid();
+    }
+
+    $sorted = $uuids;
+    sort($sorted, SORT_STRING);
+    $this->assertSame($uuids, $sorted);
+
+    $sorted = $ulids;
+    sort($sorted, SORT_STRING);
+    $this->assertSame($ulids, $sorted);
+});
+
 test('the normalizer keeps a readable display form', function () {
     $normalizer = new TagNameNormalizer;
 
