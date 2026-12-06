@@ -484,7 +484,7 @@ class Tag extends Model
      * the names and without duplicates. Follows the configured auto_create.
      *
      * @param  iterable<mixed>|string  $names
-     * @return Collection of Tag models
+     * @return Collection<int, Tag>
      */
     public static function bulkCreate(mixed $names, ?string $type = null): Collection
     {
@@ -517,7 +517,7 @@ class Tag extends Model
      *
      * @param  iterable<Model>|Model  $models
      * @param  array<array-key, mixed>|null  $metadata
-     * @return array{attached: int, detached: int, updated: int, changes: array<string, array<string, array{attached: Collection, detached: Collection, updated: Collection}>>}
+     * @return array{attached: int, detached: int, updated: int, changes: array<string, array<string, array{attached: Collection<int, Tag>, detached: Collection<int, Tag>, updated: Collection<int, Tag>}>>}
      */
     public static function bulkSync(mixed $models, mixed $tags, ?string $type = self::ANY_TYPE, ?array $metadata = null): array
     {
@@ -528,7 +528,7 @@ class Tag extends Model
      * Tags whose name, translation or alias starts with the term, the most
      * used first.
      *
-     * @return Collection of Tag models
+     * @return Collection<int, Tag>
      */
     public static function suggest(string $term, int $limit = 10, ?string $type = self::ANY_TYPE, ?string $locale = null): Collection
     {

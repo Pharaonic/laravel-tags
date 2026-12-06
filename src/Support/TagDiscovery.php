@@ -68,7 +68,7 @@ final class TagDiscovery
      * Tags whose name, translation or alias starts with the term, exact names
      * first, then the most used, then by name.
      *
-     * @return Collection of Tag models
+     * @return Collection<int, Tag>
      */
     public static function suggest(string $term, int $limit, ?string $type, ?string $locale): Collection
     {

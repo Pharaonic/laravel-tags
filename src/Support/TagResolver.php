@@ -91,7 +91,7 @@ final class TagResolver
     /**
      * The tags of names, the missing ones created under the global policy.
      *
-     * @return Collection of Tag models
+     * @return Collection<int, Tag>
      */
     public static function findOrCreate(mixed $names, ?string $type): Collection
     {

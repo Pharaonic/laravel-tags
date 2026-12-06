@@ -92,7 +92,7 @@ trait HasTags
      * The model's tags of a type (null for untyped tags), from the loaded
      * tags relation, loading it when it is not loaded.
      *
-     * @return Collection of Tag models
+     * @return Collection<int, Tag>
      */
     public function tagsOfType(?string $type): Collection
     {
@@ -125,7 +125,7 @@ trait HasTags
      * the tags given, resolved.
      *
      * @param  array<array-key, mixed>|null  $metadata
-     * @return Collection of Tag models
+     * @return Collection<int, Tag>
      */
     public function attachTags(mixed $tags, ?string $type = null, ?array $metadata = null): Collection
     {
@@ -155,7 +155,7 @@ trait HasTags
      * omitted): missing ones are attached, others detached.
      *
      * @param  array<array-key, mixed>|null  $metadata
-     * @return array{attached: Collection, detached: Collection, updated: Collection}
+     * @return array{attached: Collection<int, Tag>, detached: Collection<int, Tag>, updated: Collection<int, Tag>}
      */
     public function syncTags(mixed $tags, ?string $type = Tag::ANY_TYPE, ?array $metadata = null): array
     {

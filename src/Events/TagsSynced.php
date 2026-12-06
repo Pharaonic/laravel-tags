@@ -6,6 +6,7 @@ namespace Pharaonic\Laravel\Tags\Events;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Pharaonic\Laravel\Tags\Models\Tag;
 
 /**
  * A sync changed a model's tags: syncTags() or Tag::bulkSync() (once per
@@ -15,6 +16,11 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class TagsSynced
 {
+    /**
+     * @param  Collection<int, Tag>  $attached
+     * @param  Collection<int, Tag>  $detached
+     * @param  Collection<int, Tag>  $updated
+     */
     public function __construct(
         public Model $model,
         public Collection $attached,

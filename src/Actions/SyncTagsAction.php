@@ -34,7 +34,7 @@ final class SyncTagsAction
     /**
      * @param  list<Model>  $models
      * @param  array<array-key, mixed>|null  $metadata
-     * @return array{attached: int, detached: int, updated: int, changes: array<string, array<string, array{attached: Collection, detached: Collection, updated: Collection}>>}
+     * @return array{attached: int, detached: int, updated: int, changes: array<string, array<string, array{attached: Collection<int, Tag>, detached: Collection<int, Tag>, updated: Collection<int, Tag>}>>}
      */
     public function handle(array $models, mixed $tags, ?string $type, ?array $metadata): array
     {
@@ -154,7 +154,7 @@ final class SyncTagsAction
     /**
      * @param  array<string, Model>  $models
      * @param  array<string, array{attached: list<Tag>, detached: list<int|string>, updated: list<Tag>}>  $changes
-     * @param  array{attached: int, detached: int, updated: int, changes: array<string, array<string, array{attached: Collection, detached: Collection, updated: Collection}>>}  $totals
+     * @param  array{attached: int, detached: int, updated: int, changes: array<string, array<string, array{attached: Collection<int, Tag>, detached: Collection<int, Tag>, updated: Collection<int, Tag>}>>}  $totals
      */
     private function announce(array $models, array $changes, array &$totals): void
     {

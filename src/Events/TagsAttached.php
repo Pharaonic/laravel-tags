@@ -6,6 +6,7 @@ namespace Pharaonic\Laravel\Tags\Events;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Pharaonic\Laravel\Tags\Models\Tag;
 
 /**
  * A model received tags it did not have: attachTag(), attachTags() or
@@ -15,6 +16,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class TagsAttached
 {
+    /**
+     * @param  Collection<int, Tag>  $tags
+     */
     public function __construct(public Model $model, public Collection $tags)
     {
     }
