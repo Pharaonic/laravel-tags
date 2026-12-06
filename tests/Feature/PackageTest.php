@@ -18,7 +18,7 @@ test('publishable groups', function () {
     }
 
     $config = ServiceProvider::pathsToPublish(TagsServiceProvider::class, 'tags-config');
-    $this->assertStringEndsWith('config'.DIRECTORY_SEPARATOR.'pharaonic'.DIRECTORY_SEPARATOR.'tags.php', (string) array_values($config)[0]);
+    $this->assertSame($this->app->configPath('pharaonic/tags.php'), array_values($config)[0]);
 });
 
 test('the migration refuses existing tables', function () {
